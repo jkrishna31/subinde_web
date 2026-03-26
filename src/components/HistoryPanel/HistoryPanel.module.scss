@@ -1,0 +1,25 @@
+.history {}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+
+.item {
+  cursor: pointer;
+
+  .expandIcon {
+    width: 2.2rem;
+    height: 2.2rem;
+    // stroke-width: .175rem;
+    color: var(--fg-s);
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    .expandIcon {
+      color: var(--fg-p);
+    }
+  }
+}

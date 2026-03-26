@@ -1,0 +1,23 @@
+.avatar {
+  padding: .1rem;
+  border-radius: 50%;
+  border: 1px solid var(--fg-s);
+  background-color: var(--bg-s);
+  transition: margin .3s ease-out;
+  overflow: hidden;
+
+  width: fit-content;
+  height: fit-content;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}

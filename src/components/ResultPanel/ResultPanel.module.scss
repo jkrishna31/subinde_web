@@ -1,0 +1,157 @@
+@use "@/lib/styles/mixins/general" as *;
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  h3 {
+    font-size: 4rem;
+    background: linear-gradient(to bottom, var(--red-1), var(--orange-2), var(--yellow-1), var(--fg-p));
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    margin-bottom: 4rem;
+
+    &::selection {
+      -webkit-text-fill-color: initial;
+    }
+  }
+
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    margin-bottom: 4rem;
+  }
+
+  .word {
+    font-size: 2rem;
+    font-weight: bolder;
+    padding: .8rem 1.6rem;
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .itemWrapper {
+    display: flex;
+    flex-direction: column;
+
+    transition: trasform, opacity, filter;
+
+    animation-name: fade-in-item;
+    animation-timing-function: ease;
+    animation-duration: .5s;
+    animation-delay: var(--delay);
+    animation-fill-mode: both;
+  }
+
+  .item {
+    --item-color: var(--fg-s-alt);
+    --delay: 0;
+
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    border-radius: 10rem;
+    padding: .4rem;
+    background-color: var(--bg-s);
+    background-image: linear-gradient(to right, transparent 25%, var(--item-color));
+    border: .1rem solid var(--item-color);
+
+    .rank {
+      display: grid;
+      place-items: center;
+      color: var(--bg-p);
+      background-color: var(--item-color);
+      border-radius: 8rem;
+      padding: .4rem .8rem;
+      min-width: 2.8rem;
+      font-weight: bolder;
+    }
+
+    .name {
+      font-weight: 500;
+      @include line_clamp(1);
+    }
+
+    .score {
+      margin-left: auto;
+      display: grid;
+      place-items: center;
+      padding: .4rem .8rem;
+      min-width: 2.8rem;
+      border-radius: 8rem;
+      background-color: var(--bg-s);
+      font-weight: 500;
+    }
+  }
+
+  @keyframes fade-in-item {
+    from {
+      transform: translate3d(0, 4rem, 0);
+      opacity: 0;
+      filter: blur(4px);
+    }
+  }
+
+  .value {
+    color: var(--fg-s);
+    text-align: end;
+    font-size: 1.4rem;
+    max-width: 28rem;
+    padding-inline: 1.6rem;
+    display: flex;
+    justify-content: flex-end;
+
+    span {
+      width: fit-content;
+      border-bottom-left-radius: .8rem;
+      border-bottom-right-radius: .8rem;
+      padding: .4rem .8rem;
+      background-color: var(--bg-q);
+      @include line_clamp(1);
+      display: block;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+  }
+
+  .first {
+    --item-color: var(--red-1);
+  }
+
+  .second {
+    --item-color: var(--orange-2);
+  }
+
+  .third {
+    --item-color: var(--yellow-1);
+  }
+
+  .newGameBtn {
+    position: sticky;
+    bottom: 2rem;
+    margin-top: 4rem;
+    box-shadow: 0 0 6px var(--shadow-p);
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .wrapper {
+    h3 {
+      font-size: 3rem;
+    }
+  }
+}

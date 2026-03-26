@@ -1,0 +1,41 @@
+.badge {
+  --badge-bgc: inehrit;
+  --badge-fgc: inherit;
+  --badge-bc: transparent;
+
+  background-color: var(--badge-bgc);
+  color: var(--badge-fgc);
+
+  padding-block: .1rem;
+  padding-inline: .4rem .6rem;
+  border-radius: 10rem;
+  font-weight: 500;
+  font-size: 1.4rem;
+
+  &[data-variant="solid"] {}
+
+  &[data-variant="outlined"] {
+    --badge-bgc: var(--bg-q);
+    --badge-bc: var(--fg-t);
+
+    border: .1rem solid var(--badge-bc);
+  }
+
+  &[data-variant="muted"] {
+
+    &[data-color="green"] {
+      --badge-bgc: var(--green-1-10);
+      --badge-fgc: var(--green-1);
+    }
+
+    &[data-color="red"] {
+      --badge-bgc: var(--red-1-10);
+      --badge-fgc: var(--red-1);
+    }
+
+    &[data-color="blue"] {
+      --badge-bgc: var(--blue-1-10);
+      --badge-fgc: var(--blue-1);
+    }
+  }
+}

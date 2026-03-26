@@ -1,0 +1,38 @@
+@use "@/lib/styles/colors_light" as *;
+@use "@/lib/styles/colors_dark" as *;
+@use "@/lib/styles/variables";
+@use "@/lib/styles/reset";
+@use "@/lib/styles/common";
+
+// @import "tailwindcss";
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  @include colors_light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include colors_dark;
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  @include colors_light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  @include colors_dark;
+}
+
+body {
+  font-size: 1.6rem;
+}
+
+#root,
+#__next {
+  isolation: isolate;
+}

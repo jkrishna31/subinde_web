@@ -1,0 +1,41 @@
+@use "@/lib/styles/mixins/general" as *;
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  border-radius: .6rem;
+  padding: .6rem;
+
+  .name {
+    @include line_clamp(1);
+  }
+
+  &:hover {
+    background-color: var(--bg-s);
+  }
+
+  .medal {
+    width: 2rem;
+    height: 2rem;
+    color: var(--fg-s);
+    flex-shrink: 0;
+  }
+
+  time {
+    color: var(--fg-s);
+    font-size: 1.4rem;
+  }
+
+  .badge {
+    margin-left: auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .chip {
+    p {
+      font-size: 1.4rem;
+    }
+  }
+}

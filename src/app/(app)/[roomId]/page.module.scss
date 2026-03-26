@@ -1,0 +1,43 @@
+.page {
+  min-height: calc(100vh - var(--h-header));
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.members,
+.history {
+  width: 100%;
+  min-width: 26rem;
+  max-width: 30rem;
+}
+
+@media screen and (min-width: 768px) {
+  .page {
+    .game {
+      flex: 1;
+    }
+
+    .members {
+      order: -1;
+    }
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+  .page {
+    flex-direction: column;
+    justify-content: flex-start;
+
+    .game {
+      margin-bottom: 2rem;
+    }
+  }
+
+  .members,
+  .history {
+    max-width: 100%;
+  }
+}

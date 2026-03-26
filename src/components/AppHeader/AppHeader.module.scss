@@ -1,0 +1,50 @@
+@use "@/lib/styles/mixins/supports" as *;
+
+.header {
+  background: var(--bg-overlay);
+
+  @include backdrop-support {
+    -webkit-backdrop-filter: blur(.4rem);
+    backdrop-filter: blur(.4rem);
+  }
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  // justify-content: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 2rem;
+}
+
+.wrapper [data-hide="true"] {
+  display: none !important;
+}
+
+.app_logo {
+  height: 2rem;
+  width: auto;
+}
+
+.github {
+  color: var(--fg-p-alt);
+
+  svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  &:hover {
+    color: var(--fg-p);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .wrapper {
+    padding-inline: 2rem;
+  }
+}
